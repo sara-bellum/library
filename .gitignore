@@ -3,6 +3,7 @@ target/
 *.log
 out/
 lib/
+build/
 .idea/
 *.iml
 .classpath
