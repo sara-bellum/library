@@ -7,8 +7,8 @@ class PenaltyCalculatorTest {
     void oneDayLateCostsTwoLei() {
 
         // Arrange
-        var due=LocalDate.of(2026,12,14);
-        var returned=LocalDate.of(2026,12,15);
+        LocalDate due=LocalDate.of(2026,12,14);
+        LocalDate returned=LocalDate.of(2026,12,15);
         // Act
         long penalty=PenaltyCalculator.calculatePenalty(due, returned);
         // Assert
@@ -17,8 +17,8 @@ class PenaltyCalculatorTest {
     @Test
     void returnOnDueDateHasNoPenalty(){
         // Arrange
-        var due=LocalDate.of(2026,12,14);
-        var returned=LocalDate.of(2026,12,14);
+        LocalDate due=LocalDate.of(2026,12,14);
+        LocalDate returned=LocalDate.of(2026,12,14);
         // Act
         long penalty=PenaltyCalculator.calculatePenalty(due, returned);
         // Assert
@@ -27,8 +27,8 @@ class PenaltyCalculatorTest {
     @Test
     void returnBeforeDueDateHasNoPenalty(){
         // Arrange
-        var due=LocalDate.of(2026,12,15);
-        var returned=LocalDate.of(2026,12,12);
+        LocalDate due=LocalDate.of(2026,12,15);
+        LocalDate returned=LocalDate.of(2026,12,12);
         // Act
         long penalty=PenaltyCalculator.calculatePenalty(due, returned);
         // Assert
@@ -37,8 +37,8 @@ class PenaltyCalculatorTest {
     @Test
     void fiveDaysLateCostsTenLei(){
         // Arrange
-        var due=LocalDate.of(2026,12,14);
-        var returned=LocalDate.of(2026,12,19);
+        LocalDate due=LocalDate.of(2026,12,14);
+        LocalDate returned=LocalDate.of(2026,12,19);
         // Act
         long penalty=PenaltyCalculator.calculatePenalty(due, returned);
         // Assert
@@ -47,8 +47,8 @@ class PenaltyCalculatorTest {
     @Test
     void returnInNextYearCalculatesCorrectPenalty(){
         // Arrange
-        var due=LocalDate.of(2026,12,31);
-        var returned=LocalDate.of(2027,1,2);
+        LocalDate due=LocalDate.of(2026,12,31);
+        LocalDate returned=LocalDate.of(2027,1,2);
         // Act
         long penalty=PenaltyCalculator.calculatePenalty(due, returned);
         // Assert
