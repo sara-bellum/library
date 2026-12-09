@@ -1,32 +1,40 @@
  # What I learned from each issue
 
- Template:
- ## C1 — Software Development Build Process
+## C1 — Software Development Build Process
 
-### Issue C1-01 — Issue title
-
-**Objective**
-
-What was I supposed to learn or implement?
+### C1-01 — Project Initialization
 
 **What I learned**
 
-- Explain the concepts in my own words.
-- Explain why they are useful.
-- Describe how they work.
+- `javac` compiles Java source files (`.java`) into bytecode (`.class`).
+- The JVM executes the compiled bytecode.
+- The classpath tells Java where to look for compiled classes and external libraries.
+- A Java application can be compiled and executed without an IDE or a build tool.
 
-**Practical observations**
+**Practical experiment**
 
-What happened when I implemented or experimented with these concepts?
+I manually compiled and executed my Java application using PowerShell:
 
-**Challenges and solutions**
+```powershell
+javac -d out src/main/java/ro/library/Main.java
+java -cp out ro.library.Main
+```
 
-What problems did I encounter? How did I solve them?
+The `-d` argument specifies the output directory for the compiled classes, while `-cp` specifies the classpath used during execution.
+
+**Problem encountered**
+
+When running the application in IntelliJ, I received a `ClassNotFoundException`.
+However, the application worked when I compiled and executed it manually using PowerShell. This helped me understand that the problem was not in my Java code but in the IntelliJ module configuration. The path was incorrectly configured.
+After correcting the configuration, the application ran successfully.
 
 **Conclusion**
 
-What do I understand now that I did not understand before?
+I now understand better what happens behind the Run button in IntelliJ.
+I also learned that successful compilation does not guarantee successful execution. Runtime errors can be caused by incorrect environment configurations.
+Running the application independently of the IDE helped me isolate the problem and identify its cause.
 
-**Remaining questions**
+**Why build tools are useful**
 
-What is still unclear to me?
+>Build tools automate repetitive operations such as compilation, testing and packaging. Instead of manually executing multiple commands, I can define a repeatable build process.
+Ant also allows me to define dependencies between targets using the depends attribute, ensuring that the required operations are executed in the correct order.
