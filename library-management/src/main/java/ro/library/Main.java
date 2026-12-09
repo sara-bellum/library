@@ -1,5 +1,4 @@
 package ro.library;
-
 public class Main {
     static void myMethod() {
 
